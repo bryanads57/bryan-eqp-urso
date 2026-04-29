@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Bárbara ❤️</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #5f9ea0, #add8e6);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* MENU */
+.menu {
+    background: #001f5b;
+    padding: 15px;
+}
+
+.menu button {
+    background: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu button:hover {
+    background: pink;
+    transform: scale(1.1);
+}
+
+/* ABAS */
+.aba {
+    display: none;
+    padding: 30px;
+}
+
+.ativa {
+    display: block;
+}
+
+/* CARD */
+.card {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* IMAGENS */
+img {
+    width: 220px;
+    border-radius: 15px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+/* TEXTO */
+h1 {
+    font-size: 40px;
+    color: darkred;
+}
+
+h2 {
+    color: #001f5b;
+}
+
+/* CORAÇÕES */
+.coracao {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: cair 5s linear infinite;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<div class="menu">
+    <button onclick="abrirAba('home')">Início</button>
+    <button onclick="abrirAba('amor')">Mensagem 💖</button>
+    <button onclick="abrirAba('neymar')">Neymar 🇧🇷</button>
+</div>
+
+<!-- HOME -->
+
+<div id="home" class="aba ativa">
+    <h1>Para Bárbara 💖</h1>
+    <p>
+        Este site é só uma pequena forma de mostrar o quanto você é importante pra mim.
+        Cada detalhe aqui foi feito pensando em você, no seu sorriso e em tudo que a gente vive juntos.
+    </p>
+
+```
+<img src="mor.jfif" alt="">
+<img src="amozao.jfif" alt="">
+
+<p>
+    Você é uma namorada incrível, especial e única.
+    Eu sou muito grato por ter você na minha vida ❤️
+</p>
+```
+
+</div>
+
+<!-- AMOR -->
+
+<div id="amor" class="aba">
+    <div class="card">
+        <h2>Minha paixão 💘</h2>
+
+```
+    <p>
+        Meu amor, desde que você entrou na minha vida, tudo ficou mais bonito.
+        Seus detalhes, seu jeito, seu carinho... tudo em você me encanta.
+    </p>
+
+    <img src="momozi.jfif" alt="">
+
+    <p>
+        Eu quero estar ao seu lado em todos os momentos,
+        sejam eles bons ou difíceis, porque com você tudo vale a pena.
+    </p>
+
+    <button onclick="msg()">Clique para ver algo especial 💖</button>
+
+    <p id="resposta" style="color:red; font-weight:bold;"></p>
+
+    <img src="amor.jfif" alt="">
+</div>
+```
+
+</div>
+
+<!-- NEYMAR -->
+
+<div id="neymar" class="aba">
+    <h2>Neymar lindão </h2>
+    <p>ah mor vc sabe é o neymar kkkkkkk </p>
+
+```
+<img src="odr20260226054-s4p2vgxve1r6.webp">
+<img src="101467229-brazils-forward-10-neymar-c-scores-his-teams-first-goal-during-the-qatar-2022-world-cup.webp">
+<img src="neymar-taca.webp">
+```
+
+</div>
+
+<script>
+function abrirAba(nome) {
+    let abas = document.querySelectorAll(".aba");
+    abas.forEach(aba => aba.classList.remove("ativa"));
+    document.getElementById(nome).classList.add("ativa");
+}
+
+function msg() {
+    document.getElementById("resposta").innerText =
+    "Você é tudo pra mim 💖 Obrigado por existir, por ser essa pessoa incrível. Eu te amo mais do que palavras conseguem explicar ❤️";
+}
+
+/* CORAÇÕES CAINDO */
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerText = "❤️";
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = Math.random() * 20 + 10 + "px";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
+
